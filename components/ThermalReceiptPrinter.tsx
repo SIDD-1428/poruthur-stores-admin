@@ -208,13 +208,19 @@ const formatOrderDate = (timestamp: any) => {
       : timestamp instanceof Date
         ? timestamp
         : new Date();
-  return date.toLocaleString("en-IN", {
+  const datePart = date.toLocaleDateString("en-IN", {
     day: "2-digit",
     month: "short",
     year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
   });
+  const hours = date.getHours();
+  const hour12 = hours % 12 || 12;
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const meridiem = hours >= 12 ? "pm" : "am";
+
+  // Use a regular ASCII space before am/pm; thermal printers may render
+  // the locale's non-breaking space as an unsupported character.
+  return `${datePart}, ${hour12}:${minutes} ${meridiem}`;
 };
 
 async function requestBluetoothPermissions() {
@@ -482,9 +488,8 @@ const productUnits = new Map<string, string>(productUnitEntries);
       await printer.separator("=");
       await printer.bold(true);
       await printer.setSize("doubleHeight");
-      await printer.println("GRAND TOTAL");
+      await printer.println(twoColumnLine("GRAND TOTAL", money(total)));
       await printer.setSize("normal");
-      await printer.println(money(total));
       await printer.bold(false);
       if (totalSavings > 0) {
         await printer.separator("-");
