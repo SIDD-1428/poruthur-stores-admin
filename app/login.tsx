@@ -354,9 +354,7 @@ export default function AdminLogin() {
                             </Text>
                         </Animated.View>
 
-                        <Text style={styles.poweredBy}>
-                            Powered by Green Nexus Studios
-                        </Text>
+
 
                     </Animated.View>
                 </View>
@@ -380,13 +378,6 @@ const styles = StyleSheet.create({
         minHeight: "100%",
         justifyContent: "center",
         padding: 24,
-    },
-
-    poweredBy: {
-        textAlign: "center",
-        fontSize: 11,
-        color: Colors.muted,
-        paddingVertical: 10,
     },
 
     // Decorative Elements
